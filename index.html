@@ -14,196 +14,554 @@
       --btn: var(--tg-theme-button-color, #2481cc);
       --btn-text: var(--tg-theme-button-text-color, #ffffff);
       --win: #16a34a;
+      --border: rgba(128, 128, 128, 0.2);
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
-      margin: 0; padding: 16px;
-      background-color: var(--bg); color: var(--text);
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .app-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .help-btn {
+      background: var(--sec-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
     .tabs {
-      display: flex; background: var(--sec-bg); border-radius: 12px;
-      padding: 4px; margin-bottom: 16px;
+      display: flex;
+      background: var(--sec-bg);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
     }
     .tab {
-      flex: 1; text-align: center; padding: 8px; border-radius: 9px;
-      font-size: 14px; font-weight: 600; cursor: pointer; color: var(--hint);
-      border: none; background: transparent;
+      flex: 1;
+      text-align: center;
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--hint);
+      border: none;
+      background: transparent;
+      transition: 0.2s;
     }
     .tab.active {
-      background: var(--bg); color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-    .type-toggle {
-      display: flex; background: var(--bg); border-radius: 10px;
-      padding: 3px; margin-bottom: 12px; border: 1px solid rgba(128,128,128,0.2);
-    }
-    .type-btn {
-      flex: 1; padding: 6px; border-radius: 7px; font-size: 12px; font-weight: 600;
-      border: none; background: transparent; color: var(--hint); cursor: pointer;
-    }
-    .type-btn.active {
-      background: var(--btn); color: var(--btn-text);
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
     .card {
-      background: var(--sec-bg); border-radius: 16px;
-      padding: 16px; margin-bottom: 16px;
+      background: var(--sec-bg);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .type-toggle {
+      display: flex;
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .type-btn {
+      flex: 1;
+      padding: 7px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--hint);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .type-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .sub-hint {
+      font-size: 11px;
+      color: var(--hint);
+      margin-bottom: 6px;
+      display: block;
+    }
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .zone-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      transition: background-color 0.2s;
+    }
+    input[type="range"].dynamic-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+      margin: 8px 0 4px;
+      cursor: pointer;
+    }
+    input[type="range"].dynamic-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--thumb-color, #2481cc);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+    input[type="range"].dynamic-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+    input[type="range"].dynamic-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--thumb-color, #2481cc);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+    .endpoints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--hint);
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: var(--btn);
+      color: var(--btn-text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(36, 129, 204, 0.25);
+      transition: transform 0.1s, opacity 0.2s;
+      margin-bottom: 16px;
+    }
+    .calc-btn:active {
+      transform: scale(0.98);
     }
     .result-box {
-      text-align: center; padding: 20px 16px;
-      background: var(--sec-bg); border-radius: 16px; margin-bottom: 16px;
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--sec-bg);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      transition: opacity 0.25s, transform 0.25s;
     }
-    .index-value { font-size: 42px; font-weight: 800; color: var(--btn); margin: 4px 0; }
+    .result-box.stale {
+      opacity: 0.55;
+    }
+    .placeholder-box {
+      text-align: center;
+      padding: 22px 16px;
+      background: var(--sec-bg);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      color: var(--hint);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+    }
+    .index-value {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--btn);
+      margin: 4px 0;
+    }
     .badge {
-      display: inline-block; padding: 6px 12px; border-radius: 20px;
-      background: var(--btn); color: var(--btn-text); font-weight: 600; font-size: 14px;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--btn);
+      color: var(--btn-text);
+      font-weight: 700;
+      font-size: 14px;
     }
-    .badge.winner { background: var(--win); color: #ffffff; }
-    .details { font-size: 13px; color: var(--hint); margin-top: 10px; }
-    .field { margin-bottom: 12px; }
-    .field:last-child { margin-bottom: 0; }
-    .label-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; font-weight: 500; }
-    input[type="number"], input[type="text"] {
-      width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.25);
-      background: var(--bg); color: var(--text); font-size: 15px;
+    .badge.winner {
+      background: var(--win);
+      color: #ffffff;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .compare-card {
-      background: var(--sec-bg); border-radius: 14px; padding: 12px;
+    .details {
+      font-size: 13px;
+      color: var(--hint);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+    .compare-block {
+      background: var(--sec-bg);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
       border: 2px solid transparent;
+      transition: border-color 0.25s;
     }
-    .compare-card.is-winner { border-color: var(--win); }
-    .compare-header { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-    .mini-score { font-size: 24px; font-weight: 800; color: var(--btn); margin: 8px 0 2px; }
-    .compare-card.is-winner .mini-score { color: var(--win); }
+    .compare-block.is-winner {
+      border-color: var(--win);
+    }
+    .compare-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .compare-badge {
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .compare-score-pill {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--btn);
+    }
+    .compare-block.is-winner .compare-score-pill {
+      color: var(--win);
+    }
+    .grid-2-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
     .share-btn {
-      width: 100%; padding: 14px; border: none; border-radius: 12px;
-      background: var(--btn); color: var(--btn-text);
-      font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 4px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--win);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .hidden { display: none !important; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-card {
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .modal-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+    .modal-card p {
+      font-size: 13px;
+      color: var(--hint);
+      line-height: 1.5;
+      margin: 0 0 10px;
+    }
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
+
+  <div class="header-row">
+    <div class="app-title">Generosity Index</div>
+    <button class="help-btn" onclick="toggleHelp(true)">How it works?</button>
+  </div>
 
   <div class="tabs">
     <button class="tab active" id="tabSingle" onclick="switchMode('single')">Single Gift</button>
     <button class="tab" id="tabCompare" onclick="switchMode('compare')">Compare (A vs B)</button>
   </div>
 
-  <!-- SINGLE MODE -->
+  <!-- SINGLE GIFT VIEW -->
   <div id="singleView">
-    <div class="result-box">
-      <div style="font-size: 13px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.5px;">Generosity Index</div>
-      <div class="index-value" id="ishValue">20.0%</div>
-      <div class="badge" id="ishCategory">True Generosity</div>
-      <div class="details" id="totalCostText">Gift cost: $500</div>
-    </div>
-
     <div class="card">
       <div class="type-toggle">
-        <button class="type-btn active" id="sTypePurchased" onclick="setSingleType('purchased')">Purchased</button>
+        <button class="type-btn active" id="sTypePurchased" onclick="setSingleType('purchased')">Purchased Gift</button>
         <button class="type-btn" id="sTypeDiy" onclick="setSingleType('diy')">DIY / Handmade</button>
       </div>
 
       <div class="field">
-        <div class="label-row"><span>Disposable income ($/mo)</span></div>
-        <input type="number" id="freeMoney" value="2500" min="1" step="50">
+        <div class="label-row"><span>Monthly Income ($ / month)</span></div>
+        <span class="sub-hint">Net take-home pay for 1 month (after taxes)</span>
+        <input type="number" id="sIncome" value="4000" min="1" step="100" oninput="markStale('single')">
       </div>
 
       <div class="field">
         <div class="label-row"><span id="sCostLabel">Gift cost ($)</span></div>
-        <input type="number" id="itemCost" value="500" min="0" step="10">
+        <input type="number" id="sCost" value="500" min="0" step="10" oninput="markStale('single')">
       </div>
 
       <div id="sDiyFields" class="hidden">
-        <div class="field">
-          <div class="label-row"><span>DIY hours</span></div>
-          <input type="number" id="workHours" value="10" min="0" step="1">
+        <div class="grid-2-inputs" style="margin-bottom: 16px;">
+          <div>
+            <div class="label-row"><span>DIY hours</span></div>
+            <input type="number" id="sHours" value="10" min="0" step="1" oninput="markStale('single')">
+          </div>
+          <div>
+            <div class="label-row"><span>Hourly rate ($/hr)</span></div>
+            <input type="number" id="sRate" value="25" min="0" step="1" oninput="markStale('single')">
+          </div>
         </div>
-        <div class="field">
-          <div class="label-row"><span>Hourly rate ($/hr)</span></div>
-          <input type="number" id="hourRate" value="25" min="0" step="1">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span>Closeness (<span id="sCloseVal">50</span>/100)</span>
+          <span class="zone-pill" id="sCloseBadge">Friend</span>
         </div>
+        <input type="range" class="dynamic-slider" id="sClose" value="50" min="1" max="100" step="1" oninput="updateSliders(); markStale('single')">
+        <div class="endpoints">
+          <span>1 · Stranger</span>
+          <span>Immediate Family · 100</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span>Occasion (<span id="sOccVal">70</span>/100)</span>
+          <span class="zone-pill" id="sOccBadge">Personal Dates</span>
+        </div>
+        <span class="sub-hint" id="sOccSub">Birthday, Valentine's Day, Anniversary</span>
+        <input type="range" class="dynamic-slider" id="sOcc" value="70" min="0" max="100" step="1" oninput="updateSliders(); markStale('single')">
+        <div class="endpoints">
+          <span>0 · Just Because</span>
+          <span>Wedding / Milestone · 100</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="sCalcBtn" onclick="calculateSingle()">Calculate Generosity Index</button>
+
+    <div id="sPlaceholder" class="placeholder-box">
+      Set the parameters above and tap <strong>Calculate Generosity Index</strong> to reveal the score.
+    </div>
+
+    <div id="sResultBox" class="result-box hidden">
+      <div style="font-size: 12px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.6px;">Generosity Index</div>
+      <div class="index-value" id="sScoreDisplay">0.0%</div>
+      <div class="badge" id="sCategoryDisplay">True Generosity</div>
+      <div class="details" id="sDetailsDisplay"></div>
+      <div style="margin-top: 14px;">
+        <button class="share-btn" onclick="shareResult('single')">Share Result in Chat</button>
       </div>
     </div>
   </div>
 
-  <!-- COMPARE MODE -->
+  <!-- COMPARE VIEW -->
   <div id="compareView" class="hidden">
-    <div class="result-box" style="padding: 16px;">
-      <div style="font-size: 12px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.5px;">More Generous Gift</div>
-      <div class="index-value" style="font-size: 26px; margin: 6px 0;" id="winnerTitle">Soccer Ball Wins!</div>
-      <div class="badge winner" id="winnerRatio">1.5x more generous</div>
-    </div>
-
-    <div class="grid-2" style="margin-bottom: 16px;">
-      <!-- GIFT A -->
-      <div class="compare-card" id="cardA">
-        <div class="compare-header">Gift A</div>
-        <div class="type-toggle">
-          <button class="type-btn active" id="aPurchased" onclick="setCompareType('A', 'purchased')">Bought</button>
-          <button class="type-btn" id="aDiy" onclick="setCompareType('A', 'diy')">DIY</button>
-        </div>
-        <div class="field">
-          <input type="text" id="nameA" value="PS5" placeholder="Gift name">
-        </div>
-        <div class="field">
-          <div class="label-row"><span>Disposable ($/mo)</span></div>
-          <input type="number" id="freeA" value="2500" min="1" step="50">
-        </div>
-        <div class="field">
-          <div class="label-row"><span id="costLabelA">Gift cost ($)</span></div>
-          <input type="number" id="costA" value="500" min="0" step="10">
-        </div>
-        <div id="diyFieldsA" class="hidden">
-          <div class="field">
-            <div class="label-row"><span>DIY hours</span></div>
-            <input type="number" id="hrsA" value="5" min="0" step="1">
-          </div>
-          <div class="field">
-            <div class="label-row"><span>Hourly rate ($)</span></div>
-            <input type="number" id="rateA" value="25" min="0" step="1">
-          </div>
-        </div>
-        <div class="mini-score" id="scoreA">20.0%</div>
-        <div style="font-size: 11px; color: var(--hint);" id="summaryA">Cost: $500</div>
+    <!-- GIFT A -->
+    <div class="compare-block" id="blockA">
+      <div class="compare-title-row">
+        <span class="compare-badge">Gift A</span>
+        <span class="compare-score-pill hidden" id="scorePillA"></span>
       </div>
 
-      <!-- GIFT B -->
-      <div class="compare-card is-winner" id="cardB">
-        <div class="compare-header">Gift B</div>
-        <div class="type-toggle">
-          <button class="type-btn active" id="bPurchased" onclick="setCompareType('B', 'purchased')">Bought</button>
-          <button class="type-btn" id="bDiy" onclick="setCompareType('B', 'diy')">DIY</button>
+      <div class="type-toggle">
+        <button class="type-btn active" id="aTypePurchased" onclick="setCompareType('A', 'purchased')">Purchased</button>
+        <button class="type-btn" id="aTypeDiy" onclick="setCompareType('A', 'diy')">DIY / Handmade</button>
+      </div>
+
+      <div class="field">
+        <input type="text" id="nameA" value="PS5" placeholder="Gift name (e.g., PS5)" oninput="markStale('compare')">
+      </div>
+
+      <div class="grid-2-inputs" style="margin-bottom: 14px;">
+        <div>
+          <div class="label-row"><span>Monthly Income ($)</span></div>
+          <span class="sub-hint">Net take-home / mo</span>
+          <input type="number" id="incA" value="5000" min="1" step="100" oninput="markStale('compare')">
         </div>
-        <div class="field">
-          <input type="text" id="nameB" value="Soccer Ball" placeholder="Gift name">
+        <div>
+          <div class="label-row"><span id="costLabelA">Gift cost ($)</span></div>
+          <span class="sub-hint">&nbsp;</span>
+          <input type="number" id="costA" value="500" min="0" step="10" oninput="markStale('compare')">
         </div>
-        <div class="field">
-          <div class="label-row"><span>Disposable ($/mo)</span></div>
-          <input type="number" id="freeB" value="200" min="1" step="50">
-        </div>
-        <div class="field">
-          <div class="label-row"><span id="costLabelB">Gift cost ($)</span></div>
-          <input type="number" id="costB" value="60" min="0" step="10">
-        </div>
-        <div id="diyFieldsB" class="hidden">
-          <div class="field">
+      </div>
+
+      <div id="diyFieldsA" class="hidden">
+        <div class="grid-2-inputs" style="margin-bottom: 14px;">
+          <div>
             <div class="label-row"><span>DIY hours</span></div>
-            <input type="number" id="hrsB" value="5" min="0" step="1">
+            <input type="number" id="hrsA" value="8" min="0" step="1" oninput="markStale('compare')">
           </div>
-          <div class="field">
-            <div class="label-row"><span>Hourly rate ($)</span></div>
-            <input type="number" id="rateB" value="15" min="0" step="1">
+          <div>
+            <div class="label-row"><span>Hourly rate ($/hr)</span></div>
+            <input type="number" id="rateA" value="30" min="0" step="1" oninput="markStale('compare')">
           </div>
         </div>
-        <div class="mini-score" id="scoreB">30.0%</div>
-        <div style="font-size: 11px; color: var(--hint);" id="summaryB">Cost: $60</div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span>Closeness (<span id="aCloseVal">50</span>/100)</span>
+          <span class="zone-pill" id="aCloseBadge">Friend</span>
+        </div>
+        <input type="range" class="dynamic-slider" id="aClose" value="50" min="1" max="100" step="1" oninput="updateSliders(); markStale('compare')">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span>Occasion (<span id="aOccVal">70</span>/100)</span>
+          <span class="zone-pill" id="aOccBadge">Personal Dates</span>
+        </div>
+        <span class="sub-hint" id="aOccSub">Birthday, Valentine's Day, Anniversary</span>
+        <input type="range" class="dynamic-slider" id="aOcc" value="70" min="0" max="100" step="1" oninput="updateSliders(); markStale('compare')">
+      </div>
+    </div>
+
+    <!-- GIFT B -->
+    <div class="compare-block" id="blockB">
+      <div class="compare-title-row">
+        <span class="compare-badge">Gift B</span>
+        <span class="compare-score-pill hidden" id="scorePillB"></span>
+      </div>
+
+      <div class="type-toggle">
+        <button class="type-btn active" id="bTypePurchased" onclick="setCompareType('B', 'purchased')">Purchased</button>
+        <button class="type-btn" id="bTypeDiy" onclick="setCompareType('B', 'diy')">DIY / Handmade</button>
+      </div>
+
+      <div class="field">
+        <input type="text" id="nameB" value="Soccer Ball" placeholder="Gift name (e.g., Soccer Ball)" oninput="markStale('compare')">
+      </div>
+
+      <div class="grid-2-inputs" style="margin-bottom: 14px;">
+        <div>
+          <div class="label-row"><span>Monthly Income ($)</span></div>
+          <span class="sub-hint">Net take-home / mo</span>
+          <input type="number" id="incB" value="1500" min="1" step="100" oninput="markStale('compare')">
+        </div>
+        <div>
+          <div class="label-row"><span id="costLabelB">Gift cost ($)</span></div>
+          <span class="sub-hint">&nbsp;</span>
+          <input type="number" id="costB" value="60" min="0" step="10" oninput="markStale('compare')">
+        </div>
+      </div>
+
+      <div id="diyFieldsB" class="hidden">
+        <div class="grid-2-inputs" style="margin-bottom: 14px;">
+          <div>
+            <div class="label-row"><span>DIY hours</span></div>
+            <input type="number" id="hrsB" value="8" min="0" step="1" oninput="markStale('compare')">
+          </div>
+          <div>
+            <div class="label-row"><span>Hourly rate ($/hr)</span></div>
+            <input type="number" id="rateB" value="15" min="0" step="1" oninput="markStale('compare')">
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span>Closeness (<span id="bCloseVal">50</span>/100)</span>
+          <span class="zone-pill" id="bCloseBadge">Friend</span>
+        </div>
+        <input type="range" class="dynamic-slider" id="bClose" value="50" min="1" max="100" step="1" oninput="updateSliders(); markStale('compare')">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span>Occasion (<span id="bOccVal">10</span>/100)</span>
+          <span class="zone-pill" id="bOccBadge">Just Because</span>
+        </div>
+        <span class="sub-hint" id="bOccSub">Spontaneous surprise, no special date</span>
+        <input type="range" class="dynamic-slider" id="bOcc" value="10" min="0" max="100" step="1" oninput="updateSliders(); markStale('compare')">
+      </div>
+    </div>
+
+    <button class="calc-btn" id="cCalcBtn" onclick="calculateCompare()">Compare Gifts</button>
+
+    <div id="cPlaceholder" class="placeholder-box">
+      Adjust Gift A and Gift B above, then tap <strong>Compare Gifts</strong> to see who wins.
+    </div>
+
+    <div id="cResultBox" class="result-box hidden">
+      <div style="font-size: 12px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.6px;">Generosity Verdict</div>
+      <div class="index-value" style="font-size: 28px; margin: 6px 0;" id="cWinnerTitle">Soccer Ball Wins!</div>
+      <div class="badge winner" id="cWinnerRatio"></div>
+      <div class="details" id="cDetailsDisplay"></div>
+      <div style="margin-top: 14px;">
+        <button class="share-btn" onclick="shareResult('compare')">Share Battle in Chat</button>
       </div>
     </div>
   </div>
 
-  <button class="share-btn" onclick="shareResult()">Share Result in Chat</button>
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="modal-backdrop hidden" onclick="toggleHelp(false)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3>How Generosity Index Works</h3>
+      <p>Price tags alone don't tell the whole story. A $60 gift from someone earning $1,500/mo requires a much bigger relative sacrifice than a $500 gift from someone earning $10,000/mo.</p>
+      <p><strong>What we factor in:</strong></p>
+      <p>• <strong>Relative Effort:</strong> Gift value (plus DIY crafting hours × hourly rate) compared to net monthly take-home income.<br>
+         • <strong>Closeness:</strong> Giving generously to an acquaintance carries extra weight compared to expected family care.<br>
+         • <strong>Occasion:</strong> A spontaneous "Just Because" gift scores higher than an obligatory wedding gift.</p>
+      <button class="calc-btn" style="margin: 8px 0 0; padding: 11px;" onclick="toggleHelp(false)">Got it</button>
+    </div>
+  </div>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -211,148 +569,344 @@
       tg.expand();
     }
 
-    let mode = 'single';
     let sType = 'purchased';
     let typeA = 'purchased';
     let typeB = 'purchased';
-    let singleSummary = '';
-    let compareSummary = '';
+    let singleCalculated = false;
+    let compareCalculated = false;
+    let singleShareText = '';
+    let compareShareText = '';
 
-    function getCategory(ish) {
-      if (ish < 1) return 'Token Gesture';
-      if (ish < 5) return 'Polite Standard';
-      if (ish < 15) return 'Thoughtful Effort';
-      if (ish <= 40) return 'True Generosity';
-      return 'Ultimate Sacrifice';
+    function haptic(style) {
+      try {
+        if (tg && tg.HapticFeedback) {
+          tg.HapticFeedback.impactOccurred(style || 'light');
+        }
+      } catch (e) {}
+    }
+
+    function toggleHelp(show) {
+      haptic('light');
+      document.getElementById('helpModal').classList.toggle('hidden', !show);
     }
 
     function switchMode(newMode) {
-      mode = newMode;
-      document.getElementById('tabSingle').classList.toggle('active', mode === 'single');
-      document.getElementById('tabCompare').classList.toggle('active', mode === 'compare');
-      document.getElementById('singleView').classList.toggle('hidden', mode !== 'single');
-      document.getElementById('compareView').classList.toggle('hidden', mode !== 'compare');
+      haptic('light');
+      document.getElementById('tabSingle').classList.toggle('active', newMode === 'single');
+      document.getElementById('tabCompare').classList.toggle('active', newMode === 'compare');
+      document.getElementById('singleView').classList.toggle('hidden', newMode !== 'single');
+      document.getElementById('compareView').classList.toggle('hidden', newMode !== 'compare');
     }
 
     function setSingleType(type) {
+      haptic('light');
       sType = type;
       document.getElementById('sTypePurchased').classList.toggle('active', type === 'purchased');
       document.getElementById('sTypeDiy').classList.toggle('active', type === 'diy');
       document.getElementById('sDiyFields').classList.toggle('hidden', type === 'purchased');
       document.getElementById('sCostLabel').textContent = type === 'purchased' ? 'Gift cost ($)' : 'Materials cost ($)';
-      calcSingle();
+      markStale('single');
     }
 
     function setCompareType(side, type) {
+      haptic('light');
       if (side === 'A') {
         typeA = type;
-        document.getElementById('aPurchased').classList.toggle('active', type === 'purchased');
-        document.getElementById('aDiy').classList.toggle('active', type === 'diy');
+        document.getElementById('aTypePurchased').classList.toggle('active', type === 'purchased');
+        document.getElementById('aTypeDiy').classList.toggle('active', type === 'diy');
         document.getElementById('diyFieldsA').classList.toggle('hidden', type === 'purchased');
         document.getElementById('costLabelA').textContent = type === 'purchased' ? 'Gift cost ($)' : 'Materials ($)';
       } else {
         typeB = type;
-        document.getElementById('bPurchased').classList.toggle('active', type === 'purchased');
-        document.getElementById('bDiy').classList.toggle('active', type === 'diy');
+        document.getElementById('bTypePurchased').classList.toggle('active', type === 'purchased');
+        document.getElementById('bTypeDiy').classList.toggle('active', type === 'diy');
         document.getElementById('diyFieldsB').classList.toggle('hidden', type === 'purchased');
         document.getElementById('costLabelB').textContent = type === 'purchased' ? 'Gift cost ($)' : 'Materials ($)';
       }
-      calcCompare();
+      markStale('compare');
     }
 
-    function calcSingle() {
-      const freeMoney = Math.max(1, parseFloat(document.getElementById('freeMoney').value) || 1);
-      const itemCost = Math.max(0, parseFloat(document.getElementById('itemCost').value) || 0);
-      const hours = sType === 'diy' ? Math.max(0, parseFloat(document.getElementById('workHours').value) || 0) : 0;
-      const rate = sType === 'diy' ? Math.max(0, parseFloat(document.getElementById('hourRate').value) || 0) : 0;
-
-      const totalCost = itemCost + (hours * rate);
-      const ish = (totalCost / freeMoney) * 100;
-      const category = getCategory(ish);
-
-      document.getElementById('ishValue').textContent = ish.toFixed(1) + '%';
-      document.getElementById('ishCategory').textContent = category;
-
-      if (sType === 'purchased') {
-        document.getElementById('totalCostText').textContent = 'Gift cost: $' + itemCost.toLocaleString('en-US');
+    function getClosenessInfo(val) {
+      let label = 'Friend';
+      let color = '#10b981';
+      if (val <= 20) {
+        label = 'Stranger';
+        color = '#06b6d4';
+      } else if (val <= 40) {
+        label = 'Acquaintance';
+        color = '#0d9488';
+      } else if (val <= 60) {
+        label = 'Friend';
+        color = '#10b981';
+      } else if (val <= 80) {
+        label = 'Close Friend';
+        color = '#f59e0b';
       } else {
-        document.getElementById('totalCostText').textContent = 'Materials: $' + itemCost.toLocaleString('en-US') + ' + Time: $' + (hours * rate).toLocaleString('en-US') + ' = $' + totalCost.toLocaleString('en-US');
+        label = 'Immediate Family';
+        color = '#f43f5e';
+      }
+      let mult = 1.0;
+      if (val <= 50) {
+        mult = 1.50 - ((val - 1) / 49) * 0.50;
+      } else {
+        mult = 1.00 - ((val - 50) / 50) * 0.25;
+      }
+      return { label, color, mult };
+    }
+
+    function getOccasionInfo(val) {
+      let label = 'Holidays & Seasonal';
+      let sub = "Christmas, New Year, Mother's & Father's Day";
+      let color = '#6366f1';
+      if (val <= 20) {
+        label = 'Just Because';
+        sub = 'Spontaneous surprise, no special date';
+        color = '#38bdf8';
+      } else if (val <= 40) {
+        label = 'Thank You & Host';
+        sub = 'Thanksgiving host gift, favor, housewarming';
+        color = '#3b82f6';
+      } else if (val <= 60) {
+        label = 'Holidays & Seasonal';
+        sub = "Christmas, New Year, Mother's & Father's Day";
+        color = '#6366f1';
+      } else if (val <= 80) {
+        label = 'Personal Dates';
+        sub = "Birthday, Valentine's Day, Anniversary";
+        color = '#a855f7';
+      } else {
+        label = 'Major Milestones';
+        sub = 'Wedding, Big Milestone Birthday, New Baby';
+        color = '#eab308';
+      }
+      const mult = 1.40 - (val / 100) * 0.70;
+      return { label, sub, color, mult };
+    }
+
+    function styleSlider(el, color) {
+      const min = parseFloat(el.min) || 0;
+      const max = parseFloat(el.max) || 100;
+      const val = parseFloat(el.value) || 0;
+      const pct = ((val - min) / (max - min)) * 100;
+      el.style.setProperty('--thumb-color', color);
+      el.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${pct}%, rgba(128,128,128,0.22) ${pct}%, rgba(128,128,128,0.22) 100%)`;
+    }
+
+    function updateSliders() {
+      // Single
+      const sCloseEl = document.getElementById('sClose');
+      const sCloseVal = parseInt(sCloseEl.value, 10);
+      const sCloseInfo = getClosenessInfo(sCloseVal);
+      document.getElementById('sCloseVal').textContent = sCloseVal;
+      const sCloseBadge = document.getElementById('sCloseBadge');
+      sCloseBadge.textContent = sCloseInfo.label;
+      sCloseBadge.style.backgroundColor = sCloseInfo.color;
+      styleSlider(sCloseEl, sCloseInfo.color);
+
+      const sOccEl = document.getElementById('sOcc');
+      const sOccVal = parseInt(sOccEl.value, 10);
+      const sOccInfo = getOccasionInfo(sOccVal);
+      document.getElementById('sOccVal').textContent = sOccVal;
+      const sOccBadge = document.getElementById('sOccBadge');
+      sOccBadge.textContent = sOccInfo.label;
+      sOccBadge.style.backgroundColor = sOccInfo.color;
+      document.getElementById('sOccSub').textContent = sOccInfo.sub;
+      styleSlider(sOccEl, sOccInfo.color);
+
+      // Compare A
+      const aCloseEl = document.getElementById('aClose');
+      const aCloseVal = parseInt(aCloseEl.value, 10);
+      const aCloseInfo = getClosenessInfo(aCloseVal);
+      document.getElementById('aCloseVal').textContent = aCloseVal;
+      const aCloseBadge = document.getElementById('aCloseBadge');
+      aCloseBadge.textContent = aCloseInfo.label;
+      aCloseBadge.style.backgroundColor = aCloseInfo.color;
+      styleSlider(aCloseEl, aCloseInfo.color);
+
+      const aOccEl = document.getElementById('aOcc');
+      const aOccVal = parseInt(aOccEl.value, 10);
+      const aOccInfo = getOccasionInfo(aOccVal);
+      document.getElementById('aOccVal').textContent = aOccVal;
+      const aOccBadge = document.getElementById('aOccBadge');
+      aOccBadge.textContent = aOccInfo.label;
+      aOccBadge.style.backgroundColor = aOccInfo.color;
+      document.getElementById('aOccSub').textContent = aOccInfo.sub;
+      styleSlider(aOccEl, aOccInfo.color);
+
+      // Compare B
+      const bCloseEl = document.getElementById('bClose');
+      const bCloseVal = parseInt(bCloseEl.value, 10);
+      const bCloseInfo = getClosenessInfo(bCloseVal);
+      document.getElementById('bCloseVal').textContent = bCloseVal;
+      const bCloseBadge = document.getElementById('bCloseBadge');
+      bCloseBadge.textContent = bCloseInfo.label;
+      bCloseBadge.style.backgroundColor = bCloseInfo.color;
+      styleSlider(bCloseEl, bCloseInfo.color);
+
+      const bOccEl = document.getElementById('bOcc');
+      const bOccVal = parseInt(bOccEl.value, 10);
+      const bOccInfo = getOccasionInfo(bOccVal);
+      document.getElementById('bOccVal').textContent = bOccVal;
+      const bOccBadge = document.getElementById('bOccBadge');
+      bOccBadge.textContent = bOccInfo.label;
+      bOccBadge.style.backgroundColor = bOccInfo.color;
+      document.getElementById('bOccSub').textContent = bOccInfo.sub;
+      styleSlider(bOccEl, bOccInfo.color);
+    }
+
+    function markStale(which) {
+      if (which === 'single' && singleCalculated) {
+        document.getElementById('sResultBox').classList.add('stale');
+        document.getElementById('sCalcBtn').textContent = 'Recalculate Generosity Index';
+      }
+      if (which === 'compare' && compareCalculated) {
+        document.getElementById('cResultBox').classList.add('stale');
+        document.getElementById('cCalcBtn').textContent = 'Recalculate Comparison';
+      }
+    }
+
+    function getCategory(score) {
+      if (score < 0.5) return 'Token Gesture';
+      if (score < 2.0) return 'Polite Standard';
+      if (score < 6.0) return 'Thoughtful Effort';
+      if (score <= 15.0) return 'True Generosity';
+      return 'Ultimate Sacrifice';
+    }
+
+    function animateNumber(el, target, suffix, duration) {
+      const start = 0;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = start + (target - start) * eased;
+        el.textContent = current.toFixed(1) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target.toFixed(1) + suffix;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function calculateSingle() {
+      haptic('medium');
+      const income = Math.max(1, parseFloat(document.getElementById('sIncome').value) || 1);
+      const cost = Math.max(0, parseFloat(document.getElementById('sCost').value) || 0);
+      const hours = sType === 'diy' ? Math.max(0, parseFloat(document.getElementById('sHours').value) || 0) : 0;
+      const rate = sType === 'diy' ? Math.max(0, parseFloat(document.getElementById('sRate').value) || 0) : 0;
+
+      const totalValue = cost + (hours * rate);
+      const closeInfo = getClosenessInfo(parseInt(document.getElementById('sClose').value, 10));
+      const occInfo = getOccasionInfo(parseInt(document.getElementById('sOcc').value, 10));
+
+      const rawPct = (totalValue / income) * 100;
+      const finalScore = rawPct * closeInfo.mult * occInfo.mult;
+      const category = getCategory(finalScore);
+
+      document.getElementById('sPlaceholder').classList.add('hidden');
+      const resBox = document.getElementById('sResultBox');
+      resBox.classList.remove('hidden', 'stale');
+
+      animateNumber(document.getElementById('sScoreDisplay'), finalScore, '%', 420);
+      document.getElementById('sCategoryDisplay').textContent = category;
+
+      const valueDesc = sType === 'purchased'
+        ? `$${cost.toLocaleString('en-US')} gift`
+        : `$${totalValue.toLocaleString('en-US')} total value ($${cost.toLocaleString('en-US')} + ${hours}h DIY)`;
+
+      document.getElementById('sDetailsDisplay').textContent =
+        `${valueDesc} · For ${closeInfo.label} · ${occInfo.label}`;
+
+      singleCalculated = true;
+      document.getElementById('sCalcBtn').textContent = 'Calculate Generosity Index';
+
+      singleShareText = `🎁 Generosity Index: ${finalScore.toFixed(1)}% — "${category}" (${valueDesc}, ${closeInfo.label}, ${occInfo.label}). Test your gift in @true_gift_index_bot!`;
+
+      resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function computeSide(side, type) {
+      const name = document.getElementById('name' + side).value.trim() || `Gift ${side}`;
+      const inc = Math.max(1, parseFloat(document.getElementById('inc' + side).value) || 1);
+      const cost = Math.max(0, parseFloat(document.getElementById('cost' + side).value) || 0);
+      const hrs = type === 'diy' ? Math.max(0, parseFloat(document.getElementById('hrs' + side).value) || 0) : 0;
+      const rate = type === 'diy' ? Math.max(0, parseFloat(document.getElementById('rate' + side).value) || 0) : 0;
+      const totalValue = cost + (hrs * rate);
+
+      const prefix = side.toLowerCase();
+      const closeInfo = getClosenessInfo(parseInt(document.getElementById(prefix + 'Close').value, 10));
+      const occInfo = getOccasionInfo(parseInt(document.getElementById(prefix + 'Occ').value, 10));
+
+      const score = ((totalValue / inc) * 100) * closeInfo.mult * occInfo.mult;
+      return { name, totalValue, closeInfo, occInfo, score };
+    }
+
+    function calculateCompare() {
+      haptic('medium');
+      const a = computeSide('A', typeA);
+      const b = computeSide('B', typeB);
+
+      const pillA = document.getElementById('scorePillA');
+      const pillB = document.getElementById('scorePillB');
+      pillA.classList.remove('hidden');
+      pillB.classList.remove('hidden');
+      animateNumber(pillA, a.score, '%', 420);
+      animateNumber(pillB, b.score, '%', 420);
+
+      const blockA = document.getElementById('blockA');
+      const blockB = document.getElementById('blockB');
+      blockA.classList.remove('is-winner');
+      blockB.classList.remove('is-winner');
+
+      const titleEl = document.getElementById('cWinnerTitle');
+      const ratioEl = document.getElementById('cWinnerRatio');
+
+      if (Math.abs(a.score - b.score) < 0.05) {
+        titleEl.textContent = "It's a Tie!";
+        ratioEl.textContent = 'Equal relative generosity';
+        compareShareText = `⚖️ Generosity Battle: "${a.name}" (${a.score.toFixed(1)}%) vs "${b.name}" (${b.score.toFixed(1)}%) — It's a tie! Settle your own debate in @true_gift_index_bot`;
+      } else if (a.score > b.score) {
+        blockA.classList.add('is-winner');
+        const mult = b.score > 0 ? (a.score / b.score).toFixed(1) + 'x more generous' : 'Higher generosity';
+        titleEl.textContent = `${a.name} Wins!`;
+        ratioEl.textContent = mult;
+        compareShareText = `🏆 Generosity Battle: "${a.name}" (${a.score.toFixed(1)}%) beats "${b.name}" (${b.score.toFixed(1)}%) — ${mult}! Try @true_gift_index_bot`;
+      } else {
+        blockB.classList.add('is-winner');
+        const mult = a.score > 0 ? (b.score / a.score).toFixed(1) + 'x more generous' : 'Higher generosity';
+        titleEl.textContent = `${b.name} Wins!`;
+        ratioEl.textContent = mult;
+        compareShareText = `🏆 Generosity Battle: "${b.name}" (${b.score.toFixed(1)}%) beats "${a.name}" (${a.score.toFixed(1)}%) — ${mult}! Try @true_gift_index_bot`;
       }
 
-      singleSummary = '🎁 Generosity Index: ' + ish.toFixed(1) + '% — "' + category + '" ($' + totalCost.toLocaleString('en-US') + ' value out of $' + freeMoney.toLocaleString('en-US') + '/mo disposable income).';
+      document.getElementById('cDetailsDisplay').textContent =
+        `${a.name}: ${a.score.toFixed(1)}% (${getCategory(a.score)}) vs ${b.name}: ${b.score.toFixed(1)}% (${getCategory(b.score)})`;
+
+      document.getElementById('cPlaceholder').classList.add('hidden');
+      const resBox = document.getElementById('cResultBox');
+      resBox.classList.remove('hidden', 'stale');
+
+      compareCalculated = true;
+      document.getElementById('cCalcBtn').textContent = 'Compare Gifts';
+
+      resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function calcCompare() {
-      const nameA = document.getElementById('nameA').value.trim() || 'Gift A';
-      const freeA = Math.max(1, parseFloat(document.getElementById('freeA').value) || 1);
-      const costA = Math.max(0, parseFloat(document.getElementById('costA').value) || 0);
-      const hrsA = typeA === 'diy' ? Math.max(0, parseFloat(document.getElementById('hrsA').value) || 0) : 0;
-      const rateA = typeA === 'diy' ? Math.max(0, parseFloat(document.getElementById('rateA').value) || 0) : 0;
-      const totalA = costA + (hrsA * rateA);
-      const ishA = (totalA / freeA) * 100;
-
-      const nameB = document.getElementById('nameB').value.trim() || 'Gift B';
-      const freeB = Math.max(1, parseFloat(document.getElementById('freeB').value) || 1);
-      const costB = Math.max(0, parseFloat(document.getElementById('costB').value) || 0);
-      const hrsB = typeB === 'diy' ? Math.max(0, parseFloat(document.getElementById('hrsB').value) || 0) : 0;
-      const rateB = typeB === 'diy' ? Math.max(0, parseFloat(document.getElementById('rateB').value) || 0) : 0;
-      const totalB = costB + (hrsB * rateB);
-      const ishB = (totalB / freeB) * 100;
-
-      document.getElementById('scoreA').textContent = ishA.toFixed(1) + '%';
-      document.getElementById('summaryA').textContent = typeA === 'purchased' ? 'Cost: $' + costA.toLocaleString('en-US') : 'Total: $' + totalA.toLocaleString('en-US') + ' (incl. time)';
-
-      document.getElementById('scoreB').textContent = ishB.toFixed(1) + '%';
-      document.getElementById('summaryB').textContent = typeB === 'purchased' ? 'Cost: $' + costB.toLocaleString('en-US') : 'Total: $' + totalB.toLocaleString('en-US') + ' (incl. time)';
-
-      const cardA = document.getElementById('cardA');
-      const cardB = document.getElementById('cardB');
-      const winnerTitle = document.getElementById('winnerTitle');
-      const winnerRatio = document.getElementById('winnerRatio');
-
-      cardA.classList.remove('is-winner');
-      cardB.classList.remove('is-winner');
-
-      if (Math.abs(ishA - ishB) < 0.05) {
-        winnerTitle.textContent = "It's a Tie!";
-        winnerRatio.textContent = 'Equal generosity';
-        compareSummary = '⚖️ Generosity Battle: ' + nameA + ' (' + ishA.toFixed(1) + '%) vs ' + nameB + ' (' + ishB.toFixed(1) + '%) — Tie!';
-      } else if (ishA > ishB) {
-        cardA.classList.add('is-winner');
-        const mult = ishB > 0 ? (ishA / ishB).toFixed(1) + 'x more generous' : 'Higher generosity';
-        winnerTitle.textContent = nameA + ' Wins!';
-        winnerRatio.textContent = mult;
-        compareSummary = '🏆 Generosity Battle: "' + nameA + '" (' + ishA.toFixed(1) + '%) beats "' + nameB + '" (' + ishB.toFixed(1) + '%) — ' + mult + '!';
-      } else {
-        cardB.classList.add('is-winner');
-        const mult = ishA > 0 ? (ishB / ishA).toFixed(1) + 'x more generous' : 'Higher generosity';
-        winnerTitle.textContent = nameB + ' Wins!';
-        winnerRatio.textContent = mult;
-        compareSummary = '🏆 Generosity Battle: "' + nameB + '" (' + ishB.toFixed(1) + '%) beats "' + nameA + '" (' + ishA.toFixed(1) + '%) — ' + mult + '!';
-      }
-    }
-
-    function shareResult() {
-      const text = mode === 'single' ? singleSummary : compareSummary;
+    function shareResult(which) {
+      haptic('light');
+      const text = which === 'single' ? singleShareText : compareShareText;
       const appUrl = 'https://t.me/true_gift_index_bot/calc';
-      const url = 'https://t.me/share/url?url=' + encodeURIComponent(appUrl) + '&text=' + encodeURIComponent(text);
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(appUrl)}&text=${encodeURIComponent(text)}`;
       if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(url);
+        tg.openTelegramLink(shareUrl);
       } else {
-        window.open(url, '_blank');
+        window.open(shareUrl, '_blank');
       }
     }
 
-    ['freeMoney', 'itemCost', 'workHours', 'hourRate'].forEach(function(id) {
-      document.getElementById(id).addEventListener('input', calcSingle);
-    });
-
-    ['nameA', 'freeA', 'costA', 'hrsA', 'rateA', 'nameB', 'freeB', 'costB', 'hrsB', 'rateB'].forEach(function(id) {
-      document.getElementById(id).addEventListener('input', calcCompare);
-    });
-
-    calcSingle();
-    calcCompare();
+    updateSliders();
   </script>
 </body>
 </html>
