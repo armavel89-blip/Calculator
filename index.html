@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Индекс щедроты</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #ffffff);
+      --sec-bg: var(--tg-theme-secondary-bg-color, #f4f4f5);
+      --text: var(--tg-theme-text-color, #18181b);
+      --hint: var(--tg-theme-hint-color, #71717a);
+      --btn: var(--tg-theme-button-color, #2481cc);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      margin: 0; padding: 16px;
+      background-color: var(--bg); color: var(--text);
+    }
+    .card {
+      background: var(--sec-bg); border-radius: 16px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .result-box {
+      text-align: center; padding: 20px 16px;
+      background: var(--sec-bg); border-radius: 16px; margin-bottom: 16px;
+    }
+    .index-value { font-size: 42px; font-weight: 800; color: var(--btn); margin: 4px 0; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 20px;
+      background: var(--btn); color: var(--btn-text); font-weight: 600; font-size: 14px;
+    }
+    .details { font-size: 13px; color: var(--hint); margin-top: 10px; }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .label-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; font-weight: 500; }
+    input[type="range"] { width: 100%; accent-color: var(--btn); }
+    input[type="number"] {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.25);
+      background: var(--bg); color: var(--text); font-size: 16px;
+    }
+    .share-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: var(--btn); color: var(--btn-text);
+      font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="result-box">
+    <div style="font-size: 13px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.5px;">Индекс щедроты (ИЩ)</div>
+    <div class="index-value" id="ishValue">32.0%</div>
+    <div class="badge" id="ishCategory">Настоящая щедрота</div>
+    <div class="details" id="totalCostText">Полная стоимость подарка: 800 €</div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <div class="label-row">
+        <span>Свободные деньги дарителя (€/мес)</span>
+      </div>
+      <input type="number" id="freeMoney" value="2500" min="1" step="50">
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <span>Цена покупки или материалов (€)</span>
+      </div>
+      <input type="number" id="itemCost" value="800" min="0" step="10">
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <span>Часы ручной работы</span>
+        <span id="hoursLabel">0 ч</span>
+      </div>
+      <input type="range" id="workHours" value="0" min="0" max="100" step="1">
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <span>Стоимость часа дарителя (€)</span>
+      </div>
+      <input type="number" id="hourRate" value="15" min="0" step="1">
+    </div>
+  </div>
+
+  <button class="share-btn" onclick="shareResult()">Отправить расчёт в чат</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const freeMoneyEl = document.getElementById('freeMoney');
+    const itemCostEl = document.getElementById('itemCost');
+    const workHoursEl = document.getElementById('workHours');
+    const hourRateEl = document.getElementById('hourRate');
+    const hoursLabel = document.getElementById('hoursLabel');
+
+    let currentSummary = '';
+
+    function getCategory(ish) {
+      if (ish < 1) return 'Символический жест';
+      if (ish < 5) return 'Вежливый стандарт';
+      if (ish < 15) return 'Душевный вклад';
+      if (ish <= 40) return 'Настоящая щедрота';
+      return 'Абсолютная щедрота (Лепта)';
+    }
+
+    function calculate() {
+      const freeMoney = Math.max(1, parseFloat(freeMoneyEl.value) || 1);
+      const itemCost = Math.max(0, parseFloat(itemCostEl.value) || 0);
+      const hours = parseFloat(workHoursEl.value) || 0;
+      const rate = Math.max(0, parseFloat(hourRateEl.value) || 0);
+
+      hoursLabel.textContent = hours + ' ч';
+
+      const totalCost = itemCost + (hours * rate);
+      const ish = (totalCost / freeMoney) * 100;
+      const category = getCategory(ish);
+
+      document.getElementById('ishValue').textContent = ish.toFixed(1) + '%';
+      document.getElementById('ishCategory').textContent = category;
+      document.getElementById('totalCostText').textContent = `Полная стоимость подарка: ${totalCost.toFixed(0)} €`;
+
+      currentSummary = `🎁 Индекс щедроты подарка: ${ish.toFixed(1)}% — «${category}» (полная ценность: ${totalCost.toFixed(0)} € при свободных ${freeMoney.toFixed(0)} €/мес).`;
+    }
+
+    function shareResult() {
+      const url = `https://t.me{encodeURIComponent(' ')}&text=${encodeURIComponent(currentSummary)}`;
+      tg.openTelegramLink(url);
+    }
+
+    [freeMoneyEl, itemCostEl, workHoursEl, hourRateEl].forEach(el => {
+      el.addEventListener('input', calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
