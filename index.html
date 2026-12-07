@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Generosity Index</title>
-  <script src="https://telegram.org"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg: var(--tg-theme-bg-color, #ffffff);
@@ -206,8 +206,10 @@
   <button class="share-btn" onclick="shareResult()">Share Result in Chat</button>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.expand();
+    }
 
     let mode = 'single';
     let sType = 'purchased';
@@ -272,12 +274,12 @@
       document.getElementById('ishCategory').textContent = category;
 
       if (sType === 'purchased') {
-        document.getElementById('totalCostText').textContent = `Gift cost: $${itemCost.toLocaleString('en-US')}`;
+        document.getElementById('totalCostText').textContent = 'Gift cost: $' + itemCost.toLocaleString('en-US');
       } else {
-        document.getElementById('totalCostText').textContent = `Materials: $${itemCost.toLocaleString('en-US')} + Time: $${(hours * rate).toLocaleString('en-US')} = $${totalCost.toLocaleString('en-US')}`;
+        document.getElementById('totalCostText').textContent = 'Materials: $' + itemCost.toLocaleString('en-US') + ' + Time: $' + (hours * rate).toLocaleString('en-US') + ' = $' + totalCost.toLocaleString('en-US');
       }
 
-      singleSummary = `🎁 Generosity Index: ${ish.toFixed(1)}% — "${category}" ($${totalCost.toLocaleString('en-US')} value out of $${freeMoney.toLocaleString('en-US')}/mo disposable income).`;
+      singleSummary = '🎁 Generosity Index: ' + ish.toFixed(1) + '% — "' + category + '" ($' + totalCost.toLocaleString('en-US') + ' value out of $' + freeMoney.toLocaleString('en-US') + '/mo disposable income).';
     }
 
     function calcCompare() {
@@ -298,10 +300,10 @@
       const ishB = (totalB / freeB) * 100;
 
       document.getElementById('scoreA').textContent = ishA.toFixed(1) + '%';
-      document.getElementById('summaryA').textContent = typeA === 'purchased' ? `Cost: $${costA.toLocaleString('en-US')}` : `Total: $${totalA.toLocaleString('en-US')} (incl. time)`;
+      document.getElementById('summaryA').textContent = typeA === 'purchased' ? 'Cost: $' + costA.toLocaleString('en-US') : 'Total: $' + totalA.toLocaleString('en-US') + ' (incl. time)';
 
       document.getElementById('scoreB').textContent = ishB.toFixed(1) + '%';
-      document.getElementById('summaryB').textContent = typeB === 'purchased' ? `Cost: $${costB.toLocaleString('en-US')}` : `Total: $${totalB.toLocaleString('en-US')} (incl. time)`;
+      document.getElementById('summaryB').textContent = typeB === 'purchased' ? 'Cost: $' + costB.toLocaleString('en-US') : 'Total: $' + totalB.toLocaleString('en-US') + ' (incl. time)';
 
       const cardA = document.getElementById('cardA');
       const cardB = document.getElementById('cardB');
@@ -314,33 +316,38 @@
       if (Math.abs(ishA - ishB) < 0.05) {
         winnerTitle.textContent = "It's a Tie!";
         winnerRatio.textContent = 'Equal generosity';
-        compareSummary = `⚖️ Generosity Battle: ${nameA} (${ishA.toFixed(1)}%) vs ${nameB} (${ishB.toFixed(1)}%) — Tie!`;
+        compareSummary = '⚖️ Generosity Battle: ' + nameA + ' (' + ishA.toFixed(1) + '%) vs ' + nameB + ' (' + ishB.toFixed(1) + '%) — Tie!';
       } else if (ishA > ishB) {
         cardA.classList.add('is-winner');
         const mult = ishB > 0 ? (ishA / ishB).toFixed(1) + 'x more generous' : 'Higher generosity';
-        winnerTitle.textContent = `${nameA} Wins!`;
+        winnerTitle.textContent = nameA + ' Wins!';
         winnerRatio.textContent = mult;
-        compareSummary = `🏆 Generosity Battle: "${nameA}" (${ishA.toFixed(1)}%) beats "${nameB}" (${ishB.toFixed(1)}%) — ${mult}!`;
+        compareSummary = '🏆 Generosity Battle: "' + nameA + '" (' + ishA.toFixed(1) + '%) beats "' + nameB + '" (' + ishB.toFixed(1) + '%) — ' + mult + '!';
       } else {
         cardB.classList.add('is-winner');
         const mult = ishA > 0 ? (ishB / ishA).toFixed(1) + 'x more generous' : 'Higher generosity';
-        winnerTitle.textContent = `${nameB} Wins!`;
+        winnerTitle.textContent = nameB + ' Wins!';
         winnerRatio.textContent = mult;
-        compareSummary = `🏆 Generosity Battle: "${nameB}" (${ishB.toFixed(1)}%) beats "${nameA}" (${ishA.toFixed(1)}%) — ${mult}!`;
+        compareSummary = '🏆 Generosity Battle: "' + nameB + '" (' + ishB.toFixed(1) + '%) beats "' + nameA + '" (' + ishA.toFixed(1) + '%) — ' + mult + '!';
       }
     }
 
     function shareResult() {
       const text = mode === 'single' ? singleSummary : compareSummary;
-      const url = `https://t.me{encodeURIComponent('https://t.me')}&text=${encodeURIComponent(text)}`;
-      tg.openTelegramLink(url);
+      const appUrl = 'https://t.me/true_gift_index_bot/calc';
+      const url = 'https://t.me/share/url?url=' + encodeURIComponent(appUrl) + '&text=' + encodeURIComponent(text);
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
     }
 
-    ['freeMoney', 'itemCost', 'workHours', 'hourRate'].forEach(id => {
+    ['freeMoney', 'itemCost', 'workHours', 'hourRate'].forEach(function(id) {
       document.getElementById(id).addEventListener('input', calcSingle);
     });
 
-    ['nameA', 'freeA', 'costA', 'hrsA', 'rateA', 'nameB', 'freeB', 'costB', 'hrsB', 'rateB'].forEach(id => {
+    ['nameA', 'freeA', 'costA', 'hrsA', 'rateA', 'nameB', 'freeB', 'costB', 'hrsB', 'rateB'].forEach(function(id) {
       document.getElementById(id).addEventListener('input', calcCompare);
     });
 
