@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Индекс щедрости</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f6f8fb);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #111827);
+      --hint: var(--tg-theme-hint-color, #6b7280);
+      --pill-bg: rgba(120, 130, 150, 0.12);
+      --input-bg: rgba(120, 130, 150, 0.08);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --accent: #0ea5e9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--tg-theme-bg-color, #0f172a);
+        --card: var(--tg-theme-secondary-bg-color, #1e293b);
+        --text: var(--tg-theme-text-color, #f8fafc);
+        --hint: var(--tg-theme-hint-color, #94a3b8);
+        --pill-bg: rgba(255, 255, 255, 0.08);
+        --input-bg: rgba(255, 255, 255, 0.06);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 16px 32px;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.3px;
+    }
+
+    .help-btn {
+      background: var(--pill-bg);
+      border: none;
+      color: var(--hint);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Simple 2-position pill toggle (Air Style) */
+    .mode-pill {
+      display: flex;
+      background: var(--pill-bg);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--hint);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Air Style 3-position Judging Style Control with Persistent Active Color */
+    .lens-wrap {
+      margin-bottom: 14px;
+    }
+
+    .lens-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--hint);
+      margin-bottom: 6px;
+      font-weight: 600;
+      padding-left: 4px;
+    }
+
+    .lens-pill {
+      display: flex;
+      background: var(--pill-bg);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lens-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--hint);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .lens-btn.active-strict {
+      background: linear-gradient(135deg, #475569, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+    }
+
+    .lens-btn.active-balanced {
+      background: linear-gradient(135deg, #0d9488, #10b981);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .lens-btn.active-warm {
+      background: linear-gradient(135deg, #f59e0b, #f43f5e);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(244, 63, 94, 0.3);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .type-pill {
+      display: flex;
+      background: var(--pill-bg);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 14px;
+    }
+
+    .type-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--hint);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .type-btn.active {
+      background: linear-gradient(135deg, #0284c7, #14b8a6);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .field-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sub-hint {
+      font-size: 11px;
+      color: var(--hint);
+      margin-bottom: 6px;
+    }
+
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus, input[type="text"]:focus {
+      border-color: #0ea5e9;
+    }
+
+    /* Sleek thin single-track sliders (6px track, 18px circular thumb) */
+    .slider-block {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--pill-bg);
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .zone-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #ffffff;
+      transition: background 0.2s ease;
+    }
+
+    .zone-sub {
+      font-size: 11px;
+      color: var(--hint);
+      margin-bottom: 8px;
+      min-height: 15px;
+    }
+
+    input[type="range"].air-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      margin: 4px 0;
+      background: #cbd5e1;
+    }
+
+    input[type="range"].air-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--thumb-color, #10b981);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    input[type="range"].air-slider::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].air-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--thumb-color, #10b981);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    .slider-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--hint);
+      margin-top: 2px;
+    }
+
+    /* Calculate CTA Button */
+    .calc-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      margin-bottom: 14px;
+    }
+
+    .calc-btn:active {
+      transform: scale(0.98);
+    }
+
+    .calc-btn.recalc {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3);
+    }
+
+    /* Result Card & Proverb Box */
+    .placeholder-box {
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--card);
+      border-radius: 20px;
+      color: var(--hint);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card {
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      animation: fadeSlideUp 0.35s ease forwards;
+      transition: opacity 0.25s ease;
+    }
+
+    .result-card.dimmed {
+      opacity: 0.45;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-num {
+      font-size: 44px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+      margin: 6px 0 8px;
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .work-hours-line {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--hint);
+      margin-top: 10px;
+    }
+
+    .proverb-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .share-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: var(--pill-bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Compare Cards */
+    .compare-badge-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0ea5e9;
+      margin-bottom: 8px;
+    }
+
+    .battle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .battle-col {
+      background: var(--input-bg);
+      border-radius: 14px;
+      padding: 12px 8px;
+      border: 2px solid transparent;
+    }
+
+    .battle-col.winner {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .battle-col-score {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 4px 0;
+    }
+
+    .battle-col.winner .battle-col-score {
+      color: #10b981;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Индекс щедрости</h1>
+    <button class="help-btn" onclick="toggleModal(true)">Как это работает?</button>
+  </div>
+
+  <!-- Переключатель режима: Один подарок / Сравнение -->
+  <div class="mode-pill">
+    <button class="mode-btn active" id="btnModeSingle" onclick="switchMode('single')">Один подарок</button>
+    <button class="mode-btn" id="btnModeCompare" onclick="switchMode('compare')">Сравнение (А vs Б)</button>
+  </div>
+
+  <!-- Переключатель стиля оценки (Air Style) -->
+  <div class="lens-wrap">
+    <div class="lens-label">Взгляд на оценку</div>
+    <div class="lens-pill">
+      <button class="lens-btn" id="lensStrict" onclick="setLens('strict')">Строгий</button>
+      <button class="lens-btn active-balanced" id="lensBalanced" onclick="setLens('balanced')">Сбалансированный</button>
+      <button class="lens-btn" id="lensWarm" onclick="setLens('warm')">Душевный</button>
+    </div>
+  </div>
+
+  <!-- РЕЖИМ: ОДИН ПОДАРОК -->
+  <div id="viewSingle">
+    <div class="card">
+      <div class="type-pill">
+        <button class="type-btn active" id="sTypeBought" onclick="setGiftType('s', 'bought')">Купленный</button>
+        <button class="type-btn" id="sTypeDiy" onclick="setGiftType('s', 'diy')">Своими руками</button>
+      </div>
+
+      <div class="field">
+        <div class="field-header"><span class="field-title">Доход в месяц (₽)</span></div>
+        <div class="sub-hint">Чистый доход на руки за 1 месяц (после налогов)</div>
+        <input type="number" id="sIncome" value="100000" min="1" step="5000" oninput="markDirty('s')">
+      </div>
+
+      <div class="field">
+        <div class="field-header"><span class="field-title" id="sCostLabel">Стоимость подарка (₽)</span></div>
+        <input type="number" id="sCost" value="10000" min="0" step="500" oninput="markDirty('s')">
+      </div>
+
+      <div id="sDiyWrap" class="hidden">
+        <div class="field">
+          <div class="field-header">
+            <span class="field-title">Часы ручной работы</span>
+            <span class="field-title" id="sHoursVal">8 ч</span>
+          </div>
+          <input type="range" class="air-slider" id="sHours" value="8" min="1" max="100" step="1" oninput="updateHoursSlider('s'); markDirty('s')">
+        </div>
+        <div class="field">
+          <div class="field-header"><span class="field-title">Стоимость вашего часа (₽/ч)</span></div>
+          <input type="number" id="sRate" value="600" min="0" step="50" oninput="markDirty('s')">
+        </div>
+      </div>
+
+      <!-- Ползунок Близости -->
+      <div class="slider-block">
+        <div class="slider-top">
+          <span class="field-title">Близость человека</span>
+          <span class="zone-badge" id="sCloseBadge">Друг · 50</span>
+        </div>
+        <input type="range" class="air-slider" id="sClose" value="50" min="1" max="100" step="1" oninput="updateClosenessUI('s'); markDirty('s')">
+        <div class="slider-ends">
+          <span>1 · Незнакомец</span>
+          <span>Семья · 100</span>
+        </div>
+      </div>
+
+      <!-- Ползунок Повода -->
+      <div class="slider-block">
+        <div class="slider-top">
+          <span class="field-title">Повод и праздник</span>
+          <span class="zone-badge" id="sOccBadge">Личные даты · 70</span>
+        </div>
+        <div class="zone-sub" id="sOccSub">День рождения, 14 февраля, годовщина</div>
+        <input type="range" class="air-slider" id="sOcc" value="70" min="0" max="100" step="1" oninput="updateOccasionUI('s'); markDirty('s')">
+        <div class="slider-ends">
+          <span>0 · Без повода</span>
+          <span>Свадьба / Юбилей · 100</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="sCalcBtn" onclick="calculateSingle()">Рассчитать индекс щедрости</button>
+
+    <div class="placeholder-box" id="sPlaceholder">
+      Настройте параметры выше и нажмите <b>«Рассчитать индекс щедрости»</b>
+    </div>
+
+    <div class="result-card hidden" id="sResultCard">
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--hint); font-weight: 700;">Индекс щедрости</div>
+      <div class="score-num" id="sScoreDisplay">0.0%</div>
+      <div class="verdict-badge" id="sVerdictBadge">Настоящая щедрость</div>
+      <div class="work-hours-line" id="sWorkHoursDisplay">≈ 16.0 ч работы дарителя</div>
+      <div class="proverb-box" id="sProverbDisplay">«Дорог не подарок, а дорого внимание»</div>
+      <button class="share-btn" onclick="shareResult('s')">Поделиться результатом в чате</button>
+    </div>
+  </div>
+
+  <!-- РЕЖИМ: СРАВНЕНИЕ (А vs Б) -->
+  <div id="viewCompare" class="hidden">
+    <!-- Подарок А -->
+    <div class="card">
+      <div class="compare-badge-tag">Подарок А</div>
+      <div class="type-pill">
+        <button class="type-btn active" id="aTypeBought" onclick="setGiftType('a', 'bought')">Купленный</button>
+        <button class="type-btn" id="aTypeDiy" onclick="setGiftType('a', 'diy')">Своими руками</button>
+      </div>
+      <div class="field">
+        <input type="text" id="aName" value="Приставка PS5" placeholder="Название подарка А" oninput="markDirty('c')">
+      </div>
+      <div class="field">
+        <div class="field-header"><span class="field-title">Доход в месяц (₽)</span></div>
+        <div class="sub-hint">Чистый доход на руки за 1 месяц (после налогов)</div>
+        <input type="number" id="aIncome" value="250000" min="1" step="5000" oninput="markDirty('c')">
+      </div>
+      <div class="field">
+        <div class="field-header"><span class="field-title" id="aCostLabel">Стоимость подарка (₽)</span></div>
+        <input type="number" id="aCost" value="65000" min="0" step="500" oninput="markDirty('c')">
+      </div>
+      <div id="aDiyWrap" class="hidden">
+        <div class="field">
+          <div class="field-header">
+            <span class="field-title">Часы ручной работы</span>
+            <span class="field-title" id="aHoursVal">8 ч</span>
+          </div>
+          <input type="range" class="air-slider" id="aHours" value="8" min="1" max="100" step="1" oninput="updateHoursSlider('a'); markDirty('c')">
+        </div>
+        <div class="field">
+          <div class="field-header"><span class="field-title">Стоимость часа (₽/ч)</span></div>
+          <input type="number" id="aRate" value="1500" min="0" step="50" oninput="markDirty('c')">
+        </div>
+      </div>
+      <div class="slider-block">
+        <div class="slider-top">
+          <span class="field-title">Близость</span>
+          <span class="zone-badge" id="aCloseBadge">Друг · 50</span>
+        </div>
+        <input type="range" class="air-slider" id="aClose" value="50" min="1" max="100" step="1" oninput="updateClosenessUI('a'); markDirty('c')">
+        <div class="slider-ends"><span>1 · Незнакомец</span><span>Семья · 100</span></div>
+      </div>
+      <div class="slider-block">
+        <div class="slider-top">
+          <span class="field-title">Повод</span>
+          <span class="zone-badge" id="aOccBadge">Личные даты · 70</span>
+        </div>
+        <div class="zone-sub" id="aOccSub">День рождения, 14 февраля, годовщина</div>
+        <input type="range" class="air-slider" id="aOcc" value="70" min="0" max="100" step="1" oninput="updateOccasionUI('a'); markDirty('c')">
+        <div class="slider-ends"><span>0 · Без повода</span><span>Свадьба · 100</span></div>
+      </div>
+    </div>
+
+    <!-- Подарок Б -->
+    <div class="card">
+      <div class="compare-badge-tag" style="color: #10b981;">Подарок Б</div>
+      <div class="type-pill">
+        <button class="type-btn active" id="bTypeBought" onclick="setGiftType('b', 'bought')">Купленный</button>
+        <button class="type-btn" id="bTypeDiy" onclick="setGiftType('b', 'diy')">Своими руками</button>
+      </div>
+      <div class="field">
+        <input type="text" id="bName" value="Футбольный мяч" placeholder="Название подарка Б" oninput="markDirty('c')">
+      </div>
+      <div class="field">
+        <div class="field-header"><span class="field-title">Доход в месяц (₽)</span></div>
+        <div class="sub-hint">Чистый доход на руки за 1 месяц (после налогов)</div>
+        <input type="number" id="bIncome" value="60000" min="1" step="5000" oninput="markDirty('c')">
+      </div>
+      <div class="field">
+        <div class="field-header"><span class="field-title" id="bCostLabel">Стоимость подарка (₽)</span></div>
+        <input type="number" id="bCost" value="5000" min="0" step="500" oninput="markDirty('c')">
+      </div>
+      <div id="bDiyWrap" class="hidden">
+        <div class="field">
+          <div class="field-header">
+            <span class="field-title">Часы ручной работы</span>
+            <span class="field-title" id="bHoursVal">8 ч</span>
+          </div>
+          <input type="range" class="air-slider" id="bHours" value="8" min="1" max="100" step="1" oninput="updateHoursSlider('b'); markDirty('c')">
+        </div>
+        <div class="field">
+          <div class="field-header"><span class="field-title">Стоимость часа (₽/ч)</span></div>
+          <input type="number" id="bRate" value="400" min="0" step="50" oninput="markDirty('c')">
+        </div>
+      </div>
+      <div class="slider-block">
+        <div class="slider-top">
+          <span class="field-title">Близость</span>
+          <span class="zone-badge" id="bCloseBadge">Друг · 50</span>
+        </div>
+        <input type="range" class="air-slider" id="bClose" value="50" min="1" max="100" step="1" oninput="updateClosenessUI('b'); markDirty('c')">
+        <div class="slider-ends"><span>1 · Незнакомец</span><span>Семья · 100</span></div>
+      </div>
+      <div class="slider-block">
+        <div class="slider-top">
+          <span class="field-title">Повод</span>
+          <span class="zone-badge" id="bOccBadge">Без повода · 15</span>
+        </div>
+        <div class="zone-sub" id="bOccSub">Спонтанный сюрприз, поддержка просто так</div>
+        <input type="range" class="air-slider" id="bOcc" value="15" min="0" max="100" step="1" oninput="updateOccasionUI('b'); markDirty('c')">
+        <div class="slider-ends"><span>0 · Без повода</span><span>Свадьба · 100</span></div>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="cCalcBtn" onclick="calculateCompare()">Сравнить подарки</button>
+
+    <div class="placeholder-box" id="cPlaceholder">
+      Настройте оба подарка и нажмите <b>«Сравнить подарки»</b>, чтобы узнать победителя
+    </div>
+
+    <div class="result-card hidden" id="cResultCard">
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--hint); font-weight: 700;">Вердикт баттла</div>
+      <div style="font-size: 22px; font-weight: 800; margin: 6px 0;" id="cWinnerTitle">Побеждает Футбольный мяч!</div>
+      <div class="verdict-badge" id="cWinnerRatio">В 1.4 раза щедрее</div>
+
+      <div class="battle-grid">
+        <div class="battle-col" id="colA">
+          <div style="font-size: 12px; font-weight: 700;" id="resNameA">Приставка PS5</div>
+          <div class="battle-col-score" id="resScoreA">0.0%</div>
+          <div style="font-size: 11px; color: var(--hint);" id="resHoursA">≈ 41.6 ч работы</div>
+        </div>
+        <div class="battle-col" id="colB">
+          <div style="font-size: 12px; font-weight: 700;" id="resNameB">Футбольный мяч</div>
+          <div class="battle-col-score" id="resScoreB">0.0%</div>
+          <div style="font-size: 11px; color: var(--hint);" id="resHoursB">≈ 13.3 ч работы</div>
+        </div>
+      </div>
+
+      <div class="proverb-box" id="cProverbDisplay">«Щедрость измеряется не толщиной кошелька, а размером сердца»</div>
+      <button class="share-btn" onclick="shareResult('c')">Отправить итог баттла в чат</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно справки -->
+  <div class="modal-backdrop hidden" id="helpModal" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal-sheet">
+      <h3 style="margin: 0 0 10px; font-size: 18px;">Как считается Индекс щедрости?</h3>
+      <p style="font-size: 13px; color: var(--hint); margin: 0 0 10px;">
+        Ценник в магазине не отражает реальный вклад дарителя. Подарок за 5 000 ₽ при зарплате 60 000 ₽ требует куда большей отдачи, чем приставка за 65 000 ₽ при доходе 250 000 ₽.
+      </p>
+      <ul style="font-size: 13px; padding-left: 18px; margin: 0 0 16px; color: var(--text);">
+        <li style="margin-bottom: 6px;"><b>Реальный ресурс:</b> стоимость покупки или материалов + часы ручной работы относительно чистого дохода в месяц.</li>
+        <li style="margin-bottom: 6px;"><b>Степень близости:</b> щедрость к знакомому ценится выше, чем привычная забота о самых близких.</li>
+        <li><b>Повод:</b> спонтанный подарок «просто так» весит больше, чем обязательный конверт на свадьбу.</li>
+      </ul>
+      <button class="calc-btn" style="margin-bottom: 0;" onclick="toggleModal(false)">Всё понятно</button>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.expand();
+    }
+
+    let currentMode = 'single';
+    let currentLens = 'balanced';
+    const types = { s: 'bought', a: 'bought', b: 'bought' };
+    const calculatedOnce = { s: false, c: false };
+    let shareTextSingle = '';
+    let shareTextCompare = '';
+
+    const proverbs = {
+      low: [
+        '«Дорог не подарок, а дорого внимание».',
+        '«Лучший подарок — это книга, а если она ещё и интересная — бесценно».',
+        '«Главное — не размер чека, а участие и тёплые слова».',
+        '«Маленький золотник, да дорог».',
+        '«Скромность украшает, но в следующий раз можно и размахнуться».'
+      ],
+      mid: [
+        '«Дари не то, что дорого стоит, а то, что от души идёт».',
+        '«Лучший подарок — это книга, проверенная временем».',
+        '«Хороший подарок тот, который дарят без сожаления и с улыбкой».',
+        '«Внимание нельзя купить, но его можно красиво упаковать».'
+      ],
+      high: [
+        '«Не оскудеет рука дающего».',
+        '«Щедрость измеряется не толщиной кошелька, а размером сердца».',
+        '«Настоящий друг делится не лишним, а тем, что самому нужно».',
+        '«Отдал от души — получил уважение надолго».'
+      ],
+      diy: [
+        '«Лучший подарок — это подарок, сделанный своими руками (и с душой)».',
+        '«В вещь, сделанную своими руками, вложена частичка жизни — её не купишь в магазине».',
+        '«Время — самая твёрдая валюта, и ты потратил её не зря».',
+        '«Магазинное со временем сломается, а ручная работа останется в памяти».'
+      ]
+    };
+
+    function pickProverb(score, isDiy) {
+      let pool = proverbs.mid;
+      if (isDiy && Math.random() < 0.7) {
+        pool = proverbs.diy;
+      } else if (score < 7) {
+        pool = proverbs.low;
+      } else if (score >= 18) {
+        pool = proverbs.high;
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function haptic() {
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred('light');
+      }
+    }
+
+    function toggleModal(show) {
+      haptic();
+      document.getElementById('helpModal').classList.toggle('hidden', !show);
+    }
+
+    function switchMode(mode) {
+      haptic();
+      currentMode = mode;
+      document.getElementById('btnModeSingle').classList.toggle('active', mode === 'single');
+      document.getElementById('btnModeCompare').classList.toggle('active', mode === 'compare');
+      document.getElementById('viewSingle').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('viewCompare').classList.toggle('hidden', mode !== 'compare');
+    }
+
+    function setLens(lens) {
+      haptic();
+      currentLens = lens;
+      const bStrict = document.getElementById('lensStrict');
+      const bBalanced = document.getElementById('lensBalanced');
+      const bWarm = document.getElementById('lensWarm');
+
+      bStrict.className = 'lens-btn' + (lens === 'strict' ? ' active-strict' : '');
+      bBalanced.className = 'lens-btn' + (lens === 'balanced' ? ' active-balanced' : '');
+      bWarm.className = 'lens-btn' + (lens === 'warm' ? ' active-warm' : '');
+
+      markDirty('s');
+      markDirty('c');
+    }
+
+    function setGiftType(prefix, type) {
+      haptic();
+      types[prefix] = type;
+      document.getElementById(prefix + 'TypeBought').classList.toggle('active', type === 'bought');
+      document.getElementById(prefix + 'TypeDiy').classList.toggle('active', type === 'diy');
+      document.getElementById(prefix + 'DiyWrap').classList.toggle('hidden', type === 'bought');
+      document.getElementById(prefix + 'CostLabel').textContent =
+        type === 'bought' ? 'Стоимость подарка (₽)' : 'Стоимость материалов (₽)';
+      markDirty(prefix === 's' ? 's' : 'c');
+    }
+
+    function updateHoursSlider(prefix) {
+      const slider = document.getElementById(prefix + 'Hours');
+      const val = parseInt(slider.value, 10) || 1;
+      document.getElementById(prefix + 'HoursVal').textContent = val + ' ч';
+      const pct = ((val - 1) / 99) * 100;
+      slider.style.setProperty('--thumb-color', '#0ea5e9');
+      slider.style.background = `linear-gradient(90deg, #64748b 0%, #0ea5e9 ${pct}%, rgba(120,130,150,0.2) ${pct}%)`;
+    }
+
+    function getClosenessMeta(val) {
+      if (val <= 20) return { label: 'Незнакомец', color: '#14b8a6' };
+      if (val <= 40) return { label: 'Знакомый', color: '#0ea5e9' };
+      if (val <= 60) return { label: 'Друг', color: '#10b981' };
+      if (val <= 80) return { label: 'Близкий друг', color: '#f59e0b' };
+      return { label: 'Семья', color: '#f43f5e' };
+    }
+
+    function updateClosenessUI(prefix) {
+      const slider = document.getElementById(prefix + 'Close');
+      const val = parseInt(slider.value, 10);
+      const meta = getClosenessMeta(val);
+      const badge = document.getElementById(prefix + 'CloseBadge');
+      badge.textContent = `${meta.label} · ${val}`;
+      badge.style.background = meta.color;
+
+      const pct = ((val - 1) / 99) * 100;
+      slider.style.setProperty('--thumb-color', meta.color);
+      slider.style.background = `linear-gradient(90deg, #14b8a6 0%, #10b981 50%, #f43f5e 100%)`;
+      slider.style.backgroundSize = `100% 100%`;
+      slider.style.background = `linear-gradient(90deg, #14b8a6 0%, ${meta.color} ${pct}%, rgba(120,130,150,0.2) ${pct}%)`;
+    }
+
+    function getOccasionMeta(val) {
+      if (val <= 20) return { label: 'Без повода', sub: 'Спонтанный сюрприз, поддержка просто так', color: '#38bdf8' };
+      if (val <= 40) return { label: 'Благодарность / Гости', sub: 'За помощь, новоселье, гостинец на ужин', color: '#0ea5e9' };
+      if (val <= 60) return { label: 'Общие праздники', sub: 'Новый год, 8 Марта, 23 Февраля', color: '#6366f1' };
+      if (val <= 80) return { label: 'Личные даты', sub: 'День рождения, 14 февраля, годовщина', color: '#8b5cf6' };
+      return { label: 'Свадьба и юбилеи', sub: 'Свадьба, круглый юбилей, рождение ребёнка', color: '#f59e0b' };
+    }
+
+    function updateOccasionUI(prefix) {
+      const slider = document.getElementById(prefix + 'Occ');
+      const val = parseInt(slider.value, 10);
+      const meta = getOccasionMeta(val);
+      const badge = document.getElementById(prefix + 'OccBadge');
+      badge.textContent = `${meta.label} · ${val}`;
+      badge.style.background = meta.color;
+      document.getElementById(prefix + 'OccSub').textContent = meta.sub;
+
+      slider.style.setProperty('--thumb-color', meta.color);
+      slider.style.background = `linear-gradient(90deg, #38bdf8 0%, #6366f1 50%, #f59e0b 100%)`;
+      slider.style.background = `linear-gradient(90deg, #38bdf8 0%, ${meta.color} ${val}%, rgba(120,130,150,0.2) ${val}%)`;
+    }
+
+    function markDirty(scope) {
+      if (scope === 's' && calculatedOnce.s) {
+        document.getElementById('sResultCard').classList.add('dimmed');
+        const btn = document.getElementById('sCalcBtn');
+        btn.textContent = 'Пересчитать';
+        btn.classList.add('recalc');
+      }
+      if (scope === 'c' && calculatedOnce.c) {
+        document.getElementById('cResultCard').classList.add('dimmed');
+        const btn = document.getElementById('cCalcBtn');
+        btn.textContent = 'Пересчитать сравнение';
+        btn.classList.add('recalc');
+      }
+    }
+
+    function computeGiftScore(prefix) {
+      const income = Math.max(1, parseFloat(document.getElementById(prefix + 'Income').value) || 1);
+      const cost = Math.max(0, parseFloat(document.getElementById(prefix + 'Cost').value) || 0);
+      const isDiy = types[prefix] === 'diy';
+      const hours = isDiy ? Math.max(0, parseFloat(document.getElementById(prefix + 'Hours').value) || 0) : 0;
+      const rate = isDiy ? Math.max(0, parseFloat(document.getElementById(prefix + 'Rate').value) || 0) : 0;
+
+      const totalValue = cost + (hours * rate);
+      const basePct = (totalValue / income) * 100;
+
+      // Recalibrated hidden multipliers
+      const incomeRubRef = income / 80; // normalized scale
+      const incomeFactor = Math.min(1.35, Math.max(0.90, 1.35 - (incomeRubRef / 10000) * 0.35));
+
+      const closeVal = parseInt(document.getElementById(prefix + 'Close').value, 10) || 50;
+      const closeMult = 1.50 - ((closeVal - 1) / 99) * 0.75;
+
+      const occVal = parseInt(document.getElementById(prefix + 'Occ').value, 10) || 50;
+      const occMult = 1.40 - (occVal / 100) * 0.70;
+
+      const lensMult = currentLens === 'strict' ? 0.65 : (currentLens === 'warm' ? 1.35 : 1.0);
+
+      const finalScore = basePct * 2.3 * incomeFactor * closeMult * occMult * lensMult;
+      const hourlyWage = income / 160;
+      const equivalentHours = (cost / hourlyWage) + hours;
+
+      return { score: finalScore, workHours: equivalentHours, isDiy };
+    }
+
+    function getVerdict(score) {
+      if (score < 2) return 'Символический жест';
+      if (score < 7) return 'Вежливый стандарт';
+      if (score < 18) return 'Душевный вклад';
+      if (score <= 45) return 'Настоящая щедрость';
+      return 'Высшая жертва';
+    }
+
+    function animateValue(el, target) {
+      const duration = 400;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (target * eased).toFixed(1) + '%';
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function calculateSingle() {
+      haptic();
+      const res = computeGiftScore('s');
+      const verdict = getVerdict(res.score);
+      const proverb = pickProverb(res.score, res.isDiy);
+
+      document.getElementById('sPlaceholder').classList.add('hidden');
+      const card = document.getElementById('sResultCard');
+      card.classList.remove('hidden', 'dimmed');
+
+      animateValue(document.getElementById('sScoreDisplay'), res.score);
+      document.getElementById('sVerdictBadge').textContent = verdict;
+      document.getElementById('sWorkHoursDisplay').textContent = `≈ ${res.workHours.toFixed(1)} ч работы дарителя`;
+      document.getElementById('sProverbDisplay').textContent = proverb;
+
+      const btn = document.getElementById('sCalcBtn');
+      btn.textContent = 'Рассчитать индекс щедрости';
+      btn.classList.remove('recalc');
+      calculatedOnce.s = true;
+
+      shareTextSingle = `🎁 Индекс щедрости моего подарка: ${res.score.toFixed(1)}% — «${verdict}» (≈ ${res.workHours.toFixed(1)} ч работы дарителя).
+${proverb}
+
+Проверь свой подарок в @true_gift_index_bot`;
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function calculateCompare() {
+      haptic();
+      const resA = computeGiftScore('a');
+      const resB = computeGiftScore('b');
+      const nameA = document.getElementById('aName').value.trim() || 'Подарок А';
+      const nameB = document.getElementById('bName').value.trim() || 'Подарок Б';
+
+      document.getElementById('cPlaceholder').classList.add('hidden');
+      const card = document.getElementById('cResultCard');
+      card.classList.remove('hidden', 'dimmed');
+
+      document.getElementById('resNameA').textContent = nameA;
+      document.getElementById('resNameB').textContent = nameB;
+      animateValue(document.getElementById('resScoreA'), resA.score);
+      animateValue(document.getElementById('resScoreB'), resB.score);
+      document.getElementById('resHoursA').textContent = `≈ ${resA.workHours.toFixed(1)} ч работы`;
+      document.getElementById('resHoursB').textContent = `≈ ${resB.workHours.toFixed(1)} ч работы`;
+
+      const colA = document.getElementById('colA');
+      const colB = document.getElementById('colB');
+      colA.classList.remove('winner');
+      colB.classList.remove('winner');
+
+      const titleEl = document.getElementById('cWinnerTitle');
+      const ratioEl = document.getElementById('cWinnerRatio');
+      const maxScore = Math.max(resA.score, resB.score);
+      const proverb = pickProverb(maxScore, resA.isDiy || resB.isDiy);
+      document.getElementById('cProverbDisplay').textContent = proverb;
+
+      if (Math.abs(resA.score - resB.score) < 0.1) {
+        titleEl.textContent = 'Боевая ничья!';
+        ratioEl.textContent = 'Одинаковый вклад дарителей';
+        shareTextCompare = `⚖️ Баттл подарков: «${nameA}» (${resA.score.toFixed(1)}%) vs «${nameB}» (${resB.score.toFixed(1)}%) — ничья!
+${proverb}
+
+Сравни свои подарки в @true_gift_index_bot`;
+      } else if (resA.score > resB.score) {
+        colA.classList.add('winner');
+        const mult = resB.score > 0 ? `В ${(resA.score / resB.score).toFixed(1)} раза щедрее` : 'Выше по щедрости';
+        titleEl.textContent = `Побеждает «${nameA}»!`;
+        ratioEl.textContent = mult;
+        shareTextCompare = `🏆 Баттл подарков: «${nameA}» (${resA.score.toFixed(1)}%) побеждает «${nameB}» (${resB.score.toFixed(1)}%) — ${mult.toLowerCase()}!
+${proverb}
+
+Сравни свои подарки в @true_gift_index_bot`;
+      } else {
+        colB.classList.add('winner');
+        const mult = resA.score > 0 ? `В ${(resB.score / resA.score).toFixed(1)} раза щедрее` : 'Выше по щедрости';
+        titleEl.textContent = `Побеждает «${nameB}»!`;
+        ratioEl.textContent = mult;
+        shareTextCompare = `🏆 Баттл подарков: «${nameB}» (${resB.score.toFixed(1)}%) побеждает «${nameA}» (${resA.score.toFixed(1)}%) — ${mult.toLowerCase()}!
+${proverb}
+
+Сравни свои подарки в @true_gift_index_bot`;
+      }
+
+      const btn = document.getElementById('cCalcBtn');
+      btn.textContent = 'Сравнить подарки';
+      btn.classList.remove('recalc');
+      calculatedOnce.c = true;
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function shareResult(scope) {
+      haptic();
+      const text = scope === 's' ? shareTextSingle : shareTextCompare;
+      const url = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/true_gift_index_bot/calc')}&text=${encodeURIComponent(text)}`;
+      if (tg) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+
+    // Init UI states
+    ['s', 'a', 'b'].forEach(p => {
+      updateHoursSlider(p);
+      updateClosenessUI(p);
+      updateOccasionUI(p);
+    });
+  </script>
+</body>
+</html>
